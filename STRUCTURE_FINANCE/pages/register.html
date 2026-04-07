@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>đăng ký</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="../css/register.css" />
+  </head>
+  <body>
+    <header>
+      <div class="big-icon">
+        <img src="../assets/icons/login-header icon.png" alt="icon" />
+        <h1 class="whiteH1">Rikkei</h1>
+        <h1 class="redH1">Cinema</h1>
+      </div>
+      <ul>
+        <li><a href="index.html">Trang chủ</a></li>
+        <li>Thông tin</li>
+        <li>Liên hệ</li>
+        <li class="login-btn">
+          <a href="login.html"><strong>Đăng nhập</strong></a>
+        </li>
+      </ul>
+    </header>
+    <main>
+      <form action="">
+        <div class="form-header">
+          <h1>Tạo tài khoản mới</h1>
+          <p>Đăng ký để đặt vé xem phim ngay hôm nay</p>
+        </div>
+        <p>Họ và tên</p>
+        <input type="text" placeholder="Nguyễn Văn A" />
+        <p>Email</p>
+        <input type="text" placeholder="email@example.com" />
+        <p>Mật khẩu</p>
+        <input type="password" placeholder="ABC1234@" />
+        <p>Xác nhận lại mật khẩu</p>
+        <input type="password" placeholder="ABC1234@" />
+        <div id="message" style="color: red; margin-bottom: 10px"></div>
+        <div id="agree" class="agree">
+          <input type="checkbox" />
+          <p>
+            Tôi đồng ý với
+            <a href="termsOfUse.html">điều khoản sử dụng</a>
+            và chính sách bảo mật của CineEdu.
+          </p>
+        </div>
+
+        <button><strong>Đăng ký -></strong></button>
+        <div class="comeToLogin">
+          Đã có tài khoản? <a href="login.html">Đăng nhập ngay</a>
+        </div>
+      </form>
+    </main>
+    <footer>© 2026 RikkeiEdu. Tất cả quyền được bảo mật .</footer>
+    <script src="../js/register.js"></script>
+  </body>
+</html>

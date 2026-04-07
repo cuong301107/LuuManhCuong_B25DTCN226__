@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Page</title>
+    <!-- <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+        crossorigin="anonymous"
+      /> -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <section class="header">
+      <div class="icon">
+        <img src="../assets/icons/admin-header icon.png" alt="icon" />
+        <h1 class="whiteH1">Rikkei</h1>
+        <h1 class="redH1">Cinema</h1>
+      </div>
+      <div class="search-bar">
+        <p class="search-title" id="pageTitle">Quản lý vé đã đặt</p>
+        <div class="search">
+          <img src="../assets/icons/admin-search.png" alt="search" />
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm mã vé, tên khách,..."
+          />
+          <img src="../assets/icons/admin-bell.png" alt="bell" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar + Main -->
+    <section class="main">
+      <nav class="sidebar">
+        <div class="manage">
+          <ul>
+            <li id="tabTicket">Quản lý vé</li>
+            <li id="tabMovie">Quản lý phim</li>
+          </ul>
+        </div>
+        <div class="admin">
+          <p>Admin Quản lý</p>
+          <p id="adminEmail" class="admin-email">
+            <!-- cuongdz@gmail.com -->
+          </p>
+          <button id="logoutBtn" class="book-ticket">Đăng xuất</button>
+        </div>
+      </nav>
+
+      <div class="content">
+        <!-- Thống kê ( vé ) -->
+        <div class="statistical">
+          <div class="statistical-list" id="ticketStats">
+            <div class="card">
+              <h3>Tổng số lượng</h3>
+              <p>
+                <!-- 152 (+12% so với hôm qua) -->
+              </p>
+            </div>
+            <div class="card">
+              <h3>Doanh thu ngày</h3>
+              <p>
+                <!-- 12.5trđ (+5% so với mục tiêu) -->
+              </p>
+            </div>
+            <div class="card warning">
+              <!-- <h3>chờ xác nhận</h3> -->
+              <!-- 5 Cần xử lý ngay -->
+            </div>
+          </div>
+          <div class="filterStatus" id="filterStatus">
+            <button data-status="all">Tất cả</button>
+            <button data-status="dangchieu">Đang chiếu</button>
+            <button data-status="sapchieu">Sắp chiếu</button>
+            <button data-status="ngungchieu">Đã chiếu</button>
+          </div>
+
+          <button class="book-ticket" id="addBtn" onclick="openModal()">
+            <span>+</span>
+            <span id="btnText">Thêm vé</span>
+          </button>
+        </div>
+
+        <!-- Bảng vé -->
+        <table class="ticket-table admin-table">
+          <thead>
+            <tr id="thead-tr">
+              <th>Mã vé</th>
+              <th>Khách hàng</th>
+              <th>Phim</th>
+              <th>Suất chiếu</th>
+              <th>Ghế</th>
+              <th>Tổng tiền</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- <tr>
+                <td>#VE-1001</td>
+                <td>Nguyễn Văn A</td>
+                <td>Dune: Part Two</td>
+                <td>10:00, 15/10/2023</td>
+                <td>F12, F13</td>
+                <td>180.000đ</td>
+                <td><p class="paid">Đã Thanh Toán</p></td>
+                <td><button>Xem</button></td>
+              </tr>
+              <tr>
+                <td>#VE-1002</td>
+                <td>Trần Thị B</td> 
+                <td>Mai</td>
+                <td>13:30, 15/10/2023</td>
+                <td>G5</td>
+                <td>90.000đ</td>
+                <td><p class="pending">Chờ xử lý</p></td>
+                <td><button>Xem</button></td>
+              </tr>
+              <tr>
+                <td>#VE-1004</td>
+                <td>Phạm Minh D</td>
+                <td>Exhuma: Quật Mộ</td>
+                <td>21:45, 14/10/2023</td>
+                <td>E8</td>
+                <td>90.000đ</td>
+                <td><p class="cancelled">Đã hủy</p></td>
+                <td><button>Xem</button></td>
+              </tr> -->
+          </tbody>
+        </table>
+
+        <!-- phân trang -->
+        <div class="pagination-btns">
+          <!-- <div>trước</div>
+          <div>1</div>
+          <div>2</div>
+          <div>3</div>
+          <div>4</div>
+          <div>sau</div> -->
+        </div>
+        <div class="pagination">
+          <p>
+            Đang xem
+            <span class="first-in-page">
+              <!-- 1 -->
+            </span>
+            đến
+            <span class="last-in-page">
+              <!-- 5 -->
+            </span>
+            trong số
+            <span class="total-render">
+              <!-- 152  -->
+            </span>
+            kết quả
+          </p>
+        </div>
+      </div>
+    </section>
+    <!--  Thêm / Sửa  -->
+    <div class="modal-overlay" id="movieModal">
+      <div class="modal-content">
+        <h2 id="modalTitle">Thêm / Cập nhật</h2>
+
+        <form id="movieForm">
+          <div class="form-group">
+            <label>Tên phim</label>
+            <input type="text" id="title" />
+          </div>
+          <div class="form-group">
+            <label>Thể loại</label>
+            <input type="text" id="genre" />
+          </div>
+          <div class="form-group">
+            <label>Thời lượng (phút)</label>
+            <input type="number" id="duration" />
+          </div>
+          <div class="form-group">
+            <label>Ngày chiếu</label>
+            <input type="date" id="releaseDate" />
+          </div>
+          <div class="form-group">
+            <label>Giá vé</label>
+            <input type="number" id="price" />
+          </div>
+          <div class="form-group">
+            <label>Trạng thái</label>
+            <select id="status">
+              <option value="dangchieu">Đang chiếu</option>
+              <option value="sapchieu">Sắp chiếu</option>
+              <option value="ngungchieu">Ngừng chiếu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mô tả</label>
+            <textarea id="description"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" onclick="closeModal()">
+              Hủy
+            </button>
+            <button type="submit" class="btn-submit">Lưu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    
+    </div>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+  </body>
+</html>

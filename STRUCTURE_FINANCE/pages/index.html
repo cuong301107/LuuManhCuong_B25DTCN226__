@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trang chủ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="../css/index.css" />
+  </head>
+  <body>
+    <header>
+      <div class="big-icon">
+        <img src="../assets/icons/login-header icon.png" alt="icon" />
+        <h1 class="whiteH1">Rikkei</h1>
+        <h1 class="redH1">Cinema</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html"> Trang chủ</a></li>
+          <li>Phim</li>
+          <li>Rạp chiếu</li>
+        </ul>
+      </nav>
+      <!-- <div class="login-btn">
+        <a href="login.html"><strong>Đăng nhập</strong></a>
+        / <a href="register.html"><strong>Đăng ký</strong></a>
+      </div> -->
+      <div class="login-btn" id="authArea"></div>
+    </header>
+    <main>
+      <section id="banner" class="banner">
+        <div class="hot">Đang thịnh hành</div>
+        <h1>Dune: Hành Tinh Cát</h1>
+        <p>...</p>
+        <div class="banner-buttons">
+          <button class="btn-primary">Đặt Vé Ngay</button>
+          <button class="btn-secondary">Xem Trailer</button>
+        </div>
+      </section>
+
+      <section class="now-showing">
+        <div class="section-header">
+          <h2>Phim Đang Chiếu</h2>
+          <a href="#member-regis" class="view-all">Xem tất cả</a>
+        </div>
+        <div class="cards" id="movieList"></div>
+      </section>
+      <section class="offer">
+        <h2>Ưu đãi đặc biệt</h2>
+        <p>
+          Khám phá các chương trình khuyến mãi và ưu đãi hấp dẫn dành riêng cho
+          bạn.
+        </p>
+        <div class="ofter-cards">
+          <div class="ofter-card">
+            <img src="../assets/icons/index-icon1.png" alt="card-icon" />
+            <h3>Giảm 20% cho sinh viên</h3>
+            <p>
+              Áp dụng cho tất cả các suất chiếu 2D từ thứ 2 đến thứ 5 hàng tuần
+              khi mang theo thẻ sinh viên.
+            </p>
+            <span> xem chi tiết</span>
+          </div>
+          <div class="ofter-card">
+            <img src="../assets/icons/index-icon2.png" alt="card-icon" />
+            <h3>Combo Bắp Nước Tiết Kiệm</h3>
+            <p>
+              Tiết kiệm đến 30% khi mua vé online kèm combo bắp nước Sweet
+              Combo.
+            </p>
+            <span> xem chi tiết</span>
+          </div>
+          <div class="ofter-card">
+            <img src="../assets/icons/index-icon3.png" alt="card-icon" />
+            <h3>Thẻ Thành Viên VIP</h3>
+            <p>
+              Tích điểm đổi quà, miễn phí nâng cấp bắp nước và vé mời xem phim
+              định kỳ.
+            </p>
+            <span> xem chi tiết</span>
+          </div>
+        </div>
+      </section>
+      <section class="whyChooseUs">
+        <h2>Tại sao chọn RikkeiEdu?</h2>
+        <div class="WCU-cards">
+          <div class="WCU-card">
+            <img src="../assets/icons/index-icon4.png" alt="card-icon" />
+            <h3>Trải nghiệm đỉnh cao</h3>
+            <p>
+              Hệ thống âm thanh Dolby Atmos và màn hình IMAX mang đến trải
+              nghiệm điện ảnh sống động nhất.
+            </p>
+          </div>
+          <div class="WCU-card">
+            <img src="../assets/icons/index-icon5.png" alt="card-icon" />
+            <h3>Giá vé hợp lý</h3>
+            <p>
+              Cam kết giá vé tốt nhất cho học sinh, sinh viên và thành viên thân
+              thiết với nhiều ưu đãi.
+            </p>
+          </div>
+          <div class="WCU-card">
+            <img src="../assets/icons/index-icon6.png" alt="card-icon" />
+            <h3>Đặt vé nhanh chóng</h3>
+            <p>
+              Hệ thống đặt vé online tiện lợi, chọn ghế dễ dàng và thanh toán an
+              toàn chỉ trong vài bước.
+            </p>
+          </div>
+        </div>
+      </section>
+      <div id="member-regis" class="member-regis">
+        <div class="text-section">
+          <h2>Đăng ký thành viên CineEdu</h2>
+          <p>Nhận ưu đãi vé xem phim và bắp nước hàng tuần.</p>
+        </div>
+        <div class="form-section">
+          <input type="email" placeholder="Email của bạn" />
+          <button>Đăng ký</button>
+        </div>
+      </div>
+
+      <!-- footer  -->
+      <footer>
+        <div class="footer-list">
+          <nav>
+            <div>Liên hệ</div>
+            <div>Điều khoản</div>
+            <div>Tuyển dụng</div>
+            <div>Về chúng tôi</div>
+          </nav>
+          <div class="icons">
+            <img
+              src="../assets/icons/index-footer-facebook-icon.png"
+              alt="facebook"
+            />
+            <img src="../assets/icons/index-footer-insta-icon.png" alt="ins" />
+          </div>
+        </div>
+        <p>© 2026 RikkeiEdu. Tất cả quyền được bảo mật .</p>
+      </footer>
+    </main>
+    <script src="../js/auth.js"></script>
+    <script src="../js/index.js"></script>
+  </body>
+</html>

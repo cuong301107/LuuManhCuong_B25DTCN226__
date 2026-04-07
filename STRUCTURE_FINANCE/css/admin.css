@@ -1,0 +1,461 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body {
+  background-color: #121212;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #333;
+}
+.icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.redH1 {
+  color: #e50914;
+  font-size: 22px;
+  line-height: 1;
+}
+.whiteH1 {
+  color: white;
+  font-size: 22px;
+  line-height: 1;
+  margin: 5px;
+}
+.icon img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #543b3c;
+}
+/*search bar*/
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  /* border: 1px solid #543b3c; */
+}
+.search-title {
+  margin-left: 30px;
+  font-weight: bold;
+  font-size: 18px;
+  color: #fff;
+}
+.search input {
+  background-color: #392829;
+  border: 1px solid brown;
+}
+.search-bar p {
+  font-weight: bold;
+  font-size: 18px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  background: #2a2a2a;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+.search img {
+  width: 40px;
+  height: 40px;
+  margin-left: 5px;
+}
+.search input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 5px;
+}
+.search input::placeholder {
+  color: #aaa;
+}
+/* Sidebar */
+.main {
+  display: flex;
+  flex: 1;
+}
+.sidebar {
+  width: 220px;
+  background-color: #1a1a1a;
+  padding: 20px;
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.sidebar ul {
+  list-style: none;
+}
+.sidebar li {
+  padding: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.sidebar li:hover {
+  background-color: #e50914;
+  color: #fff;
+}
+.admin {
+  border-top: 1px solid #543b3c;
+  margin-top: 50px;
+  font-size: 14px;
+  color: #ccc;
+  padding: 30px;
+}
+.admin-email {
+  margin: 10px;
+}
+
+/* Content */
+.content {
+  flex: 1;
+  padding: 20px;
+}
+.statistical {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.statistical-list {
+  display: flex;
+  gap: 20px;
+}
+.card {
+  background: #1e1e1e;
+  padding: 15px;
+  border-radius: 8px;
+  min-width: 180px;
+}
+.card h3 {
+  font-size: 14px;
+  color: #aaa;
+}
+.card p {
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  margin-top: 5px;
+}
+.warning {
+  border: 1px solid #e50914;
+  color: #e50914;
+  text-align: center;
+}
+.book-ticket {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #e50914;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.book-ticket:hover {
+  background: #b20710;
+}
+
+/* Table */
+.ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+.ticket-table th,
+.ticket-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+.ticket-table th {
+  background: #1e1e1e;
+  color: #e50914;
+}
+.ticket-table td button {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.ticket-table td button:hover {
+  background: #e50914;
+}
+
+/* Trạng thái */
+/* .paid {
+  đã thanh toán
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #b8e0ba;
+  color: #4caf50;
+  font-weight: bold;
+}
+.pending {
+  chờ xử lý
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #b8e0ba;
+  color: #ff9800;
+  font-weight: bold;
+}
+.cancelled {
+  đã hủy
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #b8e0ba;
+  color: #f44336;
+  font-weight: bold;
+} */
+.status {
+  width: 110px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  display: inline-block;
+  font-weight: 500;
+  border: 1px solid;
+}
+
+/* Vé */
+.status.paid {
+  background: rgba(0, 200, 83, 0.15);
+  color: #00c853;
+}
+
+.status.pending {
+  background: rgba(255, 152, 0, 0.15);
+  color: #ff9800;
+}
+
+.status.cancelled {
+  background: rgba(244, 67, 54, 0.15);
+  color: #db2417;
+}
+
+/* Phim */
+.status.dangchieu {
+  background: rgba(0, 200, 83, 0.15);
+  color: #00c853;
+}
+
+.status.sapchieu {
+  background: rgba(33, 150, 243, 0.15);
+  color: #2196f3;
+}
+
+.status.ngungchieu {
+  background: rgb(203, 95, 95);
+  color: #c81414;
+}
+
+/* PAGINATION */
+.pagination-btns {
+  margin-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.pagination-btns button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #1e1e1e;
+  color: #ccc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pagination-btns button:hover {
+  border-color: #e50914;
+  color: #fff;
+}
+.pagination-btns button.active {
+  background: #e50914;
+  color: #fff;
+  border-color: #e50914;
+}
+.pagination span {
+  color: red;
+}
+
+/* disable */
+.pagination-btns button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+/* Modal box */
+.modal-content {
+  background: #1e1e1e;
+  padding: 25px;
+  border-radius: 10px;
+  width: 400px;
+  color: #fff;
+  animation: fadeIn 0.3s ease;
+}
+.modal-content h2 {
+  margin-bottom: 15px;
+  color: #e50914;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #aaa;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #333;
+  background: #2a2a2a;
+  color: #fff;
+}
+.form-group textarea {
+  resize: none;
+  height: 80px;
+}
+
+/* Buttons */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+.btn-cancel {
+  background: #555;
+  border: none;
+  padding: 8px 15px;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.btn-submit {
+  background: #e50914;
+  border: none;
+  padding: 8px 15px;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.btn-submit:hover {
+  background: #b20710;
+}
+
+.ticket-table th,
+.ticket-table td {
+  text-align: center;
+  vertical-align: middle;
+}
+.ticket-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.ticket-table td img {
+  border-radius: 6px;
+  object-fit: cover;
+}
+.admin-table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ticket-table td button {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  transition: 0.2s;
+}
+.ticket-table td button:hover {
+  background: #e50914;
+  border-color: #e50914;
+}
+/* FILTER STATUS ( lọc phim ) */
+.filterStatus {
+  display: flex;
+  gap: 10px;
+  margin-left: 20px;
+}
+
+.filterStatus button {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: #ccc;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+.filterStatus button:hover {
+  border-color: #e50914;
+  color: #fff;
+}
+.filterStatus button.active {
+  background: rgba(229, 9, 20, 0.15);
+  border: 1px solid #e50914;
+  color: #e50914;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
